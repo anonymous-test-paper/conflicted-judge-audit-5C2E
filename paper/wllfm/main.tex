@@ -9,17 +9,31 @@
 \newcommand{\model}[1]{\texttt{#1}}
 \newcommand{\checkc}[1]{\textsc{#1}}
 
-\title{Auditing a Conflicted Judge: Hybrid Verification for an\\
-LLM-Scored Forensic Reliability Benchmark}
-\author{Anonymous submission}
+% WLLFM 2026 / IEEE BigData workshop submission.
+\title{Auditing LLM-as-a-Judge: Hybrid Verification for\\
+an LLM-Scored Forensic Reliability Benchmark}
+\author{
+\IEEEauthorblockN{Hemanth Kumar M J}
+\IEEEauthorblockA{\textit{Independent Researcher}\\
+Mysuru, India\\
+Email Id: hemanthkumarmj19@gmail.com\\
+ORCID: 0009-0006-8171-6191}
+\and
+\IEEEauthorblockN{Amogh A S}
+\IEEEauthorblockA{\textit{Independent Researcher}\\
+Mysuru, India\\
+Email Id: amogh909@gmail.com\\
+ORCID: 0009-0000-4435-3818}}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Generative-model benchmarks increasingly use another generative model as the
-judge, and that judge may be related to the systems it scores. We study this
-problem using Android forensics as a case study. Thirty synthetic cases and six systems yield 180 evidence-grounded
+Trustworthy evaluation is a prerequisite for deploying large language and
+foundation models in decision-critical workflows, yet generative-model
+benchmarks increasingly use another generative model as the judge. That judge
+may be related to the systems it scores. We study this problem using Android
+forensics as a case study. Thirty synthetic cases and six systems yield 180 evidence-grounded
 reports. A five-dimension claim rubric measures support, provenance,
 observation--inference separation, attribution, and reproducibility, but its
 primary rater belongs to the same model family as three evaluated systems. A
@@ -40,8 +54,8 @@ case; this sample does
 not estimate full-system recall. A conformance suite containing 20 seeded violations
 and 20 matched non-violations per check detects all 80 positives and rejects all
 80 negatives. These fixtures validate implementation behavior rather than
-natural prevalence or recall. The resulting benchmark reports which conclusions
-depend on the conflicted judge and which can be recomputed without it.
+natural prevalence or recall. The resulting benchmark makes explicit which
+conclusions depend on the conflicted judge and which can be recomputed without it.
 \end{abstract}
 
 \section{Introduction}
@@ -51,6 +65,15 @@ A benchmark built on such scores can look precise while its measurement is
 affected by the same kind of model behavior it is meant to evaluate. Treating
 the scores as ground truth can make an uncertain measurement look like a stable
 leaderboard.
+
+This is an evaluation and trustworthiness problem for large language and
+foundation models, not only a problem for a particular benchmark. As models are
+deployed in settings where outputs inform analyst decisions, a useful evaluation
+must distinguish a model's behavior from bias or instability in the instrument
+used to measure that behavior. We use digital forensics as a demanding case
+study because every finding must remain traceable to supplied evidence, but the
+hybrid measurement pattern applies wherever structured ground truth can decide
+part of an otherwise interpretive evaluation.
 
 Forensic reporting is a useful setting for studying this problem. An evidentiary
 statement can be fluent and still be unreliable. A forensic assistant may
@@ -803,8 +826,8 @@ ground truth, applicability sets, witnesses, fixtures, and versioned verifiers
 makes that boundary explicit and lets reviewers recompute part of the result
 without trusting another generative model.
 
-\section*{Open Science}
-The anonymous artifact is available at
+\section*{Artifact Availability}
+The accompanying research artifact is available at
 \url{https://anonymous.4open.science/r/conflicted-judge-audit-5C2E}. It contains the 30 case JSON files, prompts, 180 response
 records, 830 claim annotations for the four primary-scored systems, the
 cross-rater sample, verifier source, statistical audit, 160 seeded conformance
@@ -817,11 +840,9 @@ All 180 response records identify the requested and served model. The 60 OpenAI
 extension records additionally preserve unique provider response identifiers,
 completion status, timestamps, token usage, and request fingerprints; the 120
 legacy records do not preserve provider request identifiers or token usage. API
-secrets and provider credentials are excluded. The repository will remain
-available throughout review, and a permanent archival identifier will be added
-upon publication.
+secrets and provider credentials are excluded.
 
-\section*{LLM Usage Considerations}
+\section*{LLM Use Statement}
 Language models are the systems under evaluation and two model families also
 serve as raters, as described in the evaluation design. Their outputs are
 preserved as data rather than accepted as ground truth. The evaluation contains
